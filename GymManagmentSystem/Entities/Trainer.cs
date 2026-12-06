@@ -9,5 +9,14 @@ namespace GymManagmentSystem.Entities
 
 
 
+
+        #region RelationShips
+        public ICollection<Session> TrainerSessions { get; set; } = new HashSet<Session>();
+
+
+        #endregion
+
+
+
     }
 }
