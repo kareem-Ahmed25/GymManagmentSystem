@@ -1,3 +1,5 @@
+using GymManagmentSystem.Contexts;
+
 namespace GymManagmentSystem
 {
     public class Program
@@ -8,6 +10,7 @@ namespace GymManagmentSystem
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+         
 
             var app = builder.Build();
 
