@@ -2,6 +2,8 @@
 using GymManagmentSystem.Entities;
 using GymManagmentSystem.Repositories.Classes;
 using GymManagmentSystem.Repositories.Interfaces;
+using GymManagmentSystem.ViewModel;
+using GymManagmentSystem.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,10 +21,20 @@ namespace GymManagmentSystem.Controllers
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
             var plans = await _planRepository.GetAllAsync(ct);
-            return View(plans);
+            var plansViewModels = plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                Name = p.Name,
+                IsActive = p.IsActive,
+                Price = p.Price
+            });
+            return View(plansViewModels);
+
         }
 
-         
+
 
 
 
@@ -41,13 +53,21 @@ namespace GymManagmentSystem.Controllers
                 TempData["ErrorMessage"] = "This Plan Can not be Edited";
                 return RedirectToAction(nameof(Index));
             }
-            return View(plan);
+            var planViewModel = new UpdatePlanViewModel()
+            {
+                PlanName = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price
+
+            };
+            return View(planViewModel);
 
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> Edit([FromRoute] int id, Plan updatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel updatedPlan, CancellationToken ct)
         {
             if (!ModelState.IsValid)
                 return View(updatedPlan);

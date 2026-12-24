@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace GymManagmentSystem.ViewModels
+{
+    public class UpdatePlanViewModel
+    {
+        [Display(Name = "Plan")]
+        public string PlanName { get; set; } = default!;
+        [Required(ErrorMessage ="Description is Required")]
+        [StringLength(200,MinimumLength =5,ErrorMessage ="Description length must be between 5 and 200 .")]
+        public string Description { get; set; } = default!;
+        [Required(ErrorMessage = "Duration Days is Required")]
+        [Range(1,365,ErrorMessage ="Duration Days must be between 1 and 365 days .")]
+        [Display(Name = "Duration Days")]
+
+        public int DurationDays { get; set; }
+        [Display(Name = "Price (EGP)")]
+        [Required(ErrorMessage = "Price is Required")]
+        [Range(0.01,10000,ErrorMessage ="Price must be greater than 0 .")]
+        public decimal Price { get; set; }
+
+    }
+}
