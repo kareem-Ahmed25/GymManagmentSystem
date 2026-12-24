@@ -8,5 +8,7 @@ namespace GymManagmentSystem.Services.Interfaces
         Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default);
         Task<UpdatePlanViewModel?> GetPlanToUpdateAsync(int planId, CancellationToken ct = default);
         Task<bool> UpdatPlaneAsync(int id, UpdatePlanViewModel model, CancellationToken ct = default);
+        Task<bool> ToggleActivationAsync(int planId, CancellationToken ct = default);
+    
     }
 }
