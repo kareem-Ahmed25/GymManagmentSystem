@@ -6,6 +6,7 @@ namespace GymManagmentSystem.Repositories.Interfaces
     {
         Task<IEnumerable<Plan>>GetAllAsync(CancellationToken ct = default);
         Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct=default);
+        Task<int> UpdateAsync(CancellationToken ct = default);
     
     }
 }
