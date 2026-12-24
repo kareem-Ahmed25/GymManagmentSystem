@@ -67,6 +67,7 @@ namespace GymManagmentSystem.Controllers
 
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel updatedPlan, CancellationToken ct)
         {
             if (!ModelState.IsValid)
