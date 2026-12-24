@@ -1,0 +1,12 @@
+﻿using GymManagmentSystem.ViewModel;
+using GymManagmentSystem.ViewModels;
+
+namespace GymManagmentSystem.Services.Interfaces
+{
+    public interface IPlanService
+    {
+        Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default);
+        Task<UpdatePlanViewModel?> GetPlanToUpdateAsync(int planId, CancellationToken ct = default);
+        Task<bool> UpdatPlaneAsync(int id, UpdatePlanViewModel model, CancellationToken ct = default);
+    }
+}
