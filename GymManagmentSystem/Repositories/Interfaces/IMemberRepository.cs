@@ -5,5 +5,6 @@ namespace GymManagmentSystem.Repositories.Interfaces
     public interface IMemberRepository
     {
         Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default);
+        Task<Member?> GetMemberWithCurrentOrUpcomingMemberShipAsync(int id,DateTime now, CancellationToken ct = default);
     }
 }
