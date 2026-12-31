@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagmentSystem.Entities;
+using GymManagmentSystem.ViewModels;
 using GymManagmentSystem.ViewModels.Members;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
@@ -29,8 +30,17 @@ namespace GymManagmentSystem.Profiles
                 opt => opt.MapFrom(src => src.MemberShipSubscriptions.Any() ? src.MemberShipSubscriptions.First().EndDate.ToShortDateString() : null))
                 .ForMember(dest=>dest.MembershipStatus,
                 opt => opt.Ignore());
-       
-        
+
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.City
+                }));
+
+
         }
 
     }

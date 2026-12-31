@@ -1,4 +1,5 @@
 ﻿using GymManagmentSystem.Services.Interfaces;
+using GymManagmentSystem.ViewModels;
 using GymManagmentSystem.ViewModels.Members;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,14 +13,18 @@ namespace GymManagmentSystem.Controllers
         {
             _memberService = memberService;
         }
-       
-        
+
+
+        #region Index
         [HttpGet]
-        public async Task<IActionResult> Index(CancellationToken ct) {
+        public async Task<IActionResult> Index(CancellationToken ct)
+        {
             var members = await _memberService.GetAllMembersAsync(ct);
             return View(members);
         }
+        #endregion
 
+        #region Details
         [HttpGet]
         public async Task<IActionResult> Details(int id, CancellationToken ct)
         {
@@ -32,6 +37,30 @@ namespace GymManagmentSystem.Controllers
 
             return View(memberViewModel);
         }
+        #endregion
+
+        #region Create
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateMemberViewModel model ,CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var result = await _memberService.CreateMemberAsync(model, ct);
+
+            if (result==false) 
+            {
+                ModelState.AddModelError("", "A Member cannot be Created ");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
+
+
+        }
+        #endregion
 
 
     }

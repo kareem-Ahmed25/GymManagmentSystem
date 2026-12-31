@@ -1,4 +1,5 @@
-﻿using GymManagmentSystem.ViewModels.Members;
+﻿using GymManagmentSystem.ViewModels;
+using GymManagmentSystem.ViewModels.Members;
 
 namespace GymManagmentSystem.Services.Interfaces
 {
@@ -7,5 +8,9 @@ namespace GymManagmentSystem.Services.Interfaces
         //Get All Members [id,name,emial.phone,gender]
         Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct=default);
         Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int memberId , CancellationToken ct=default);
+
+
+        //Create
+        Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
     }
 }
