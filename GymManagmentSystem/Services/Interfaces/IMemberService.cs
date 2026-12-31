@@ -12,5 +12,10 @@ namespace GymManagmentSystem.Services.Interfaces
 
         //Create
         Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
+
+        //Edit
+        Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int memberId, CancellationToken ct = default);
+    
+    
     }
 }
