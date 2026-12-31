@@ -15,31 +15,32 @@ namespace GymManagmentSystem.Profiles
         private void MapMember()
         {
             CreateMap<Member, MemberViewModel>()
-                .ForMember(dest=>dest.Gender,
-                options=>options.MapFrom(src=>src.Gender.ToString())); 
+                .ForMember(dest => dest.Gender,
+                options => options.MapFrom(src => src.Gender.ToString()));
 
 
-            CreateMap<Member,MemberDetailsViewModel>()
-                .ForMember(dest=>dest.Address,
-                opt=>opt.MapFrom(src=>$"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
-                .ForMember(dest=>dest.PlanName,
-                opt=>opt.MapFrom(src=>src.MemberShipSubscriptions.Select(ms=>ms.Plan.Name).FirstOrDefault()))
-                .ForMember(dest=>dest.MembershipStartDate,
-                opt=>opt.MapFrom(src=>src.MemberShipSubscriptions.Any() ? src.MemberShipSubscriptions.First().StartDate.ToShortDateString() : null) )
+            CreateMap<Member, MemberDetailsViewModel>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
+                .ForMember(dest => dest.PlanName,
+                opt => opt.MapFrom(src => src.MemberShipSubscriptions.Select(ms => ms.Plan.Name).FirstOrDefault()))
+                .ForMember(dest => dest.MembershipStartDate,
+                opt => opt.MapFrom(src => src.MemberShipSubscriptions.Any() ? src.MemberShipSubscriptions.First().StartDate.ToShortDateString() : null))
                 .ForMember(dest => dest.MembershipEndDate,
                 opt => opt.MapFrom(src => src.MemberShipSubscriptions.Any() ? src.MemberShipSubscriptions.First().EndDate.ToShortDateString() : null))
-                .ForMember(dest=>dest.MembershipStatus,
+                .ForMember(dest => dest.MembershipStatus,
                 opt => opt.Ignore());
 
             CreateMap<CreateMemberViewModel, Member>()
-                .ForMember(dest => dest.Address,
-                opt => opt.MapFrom(src => new Address
-                {
-                    BuildingNumber = src.BuildingNumber,
-                    City = src.City,
-                    Street = src.City
-                }));
-
+    .ForMember(dest => dest.DateOfBirth,
+    opt => opt.MapFrom(src => src.DateOfBirth.ToDateTime(TimeOnly.MinValue)))
+    .ForMember(dest => dest.Address,
+    opt => opt.MapFrom(src => new Address
+    {
+        BuildingNumber = src.BuildingNumber,
+        City = src.City,
+        Street = src.Street
+    }));
 
         }
 
